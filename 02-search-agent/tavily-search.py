@@ -1,3 +1,4 @@
+# Chapter 2: the same agent, searching the web with the Tavily SDK
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -7,8 +8,10 @@ from langchain_core.messages import HumanMessage
 from langchain_anthropic import ChatAnthropic
 from tavily import TavilyClient
 
+# The client picks up your Tavily API key from the environment
 tavily= TavilyClient()
 
+# Our own tool wrapping Tavily (the search here is real, not simulated)
 def search(query: str) -> str:
     """
     A simple search tool that simulates searching for information.

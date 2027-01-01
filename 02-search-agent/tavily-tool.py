@@ -1,3 +1,4 @@
+# Chapter 2: the same agent, using LangChain's ready-made Tavily tool
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -9,6 +10,7 @@ from langchain_tavily import TavilySearch
 
 
 llm = ChatAnthropic(model="claude-opus-5-6")
+# TavilySearch is already a tool, so no function of our own is needed
 tools=[TavilySearch()]
 agent = create_agent(llm, tools=tools)
 

@@ -8,6 +8,7 @@ from langchain_openai import ChatOpenAI
 load_dotenv()
 
 
+# Chapter 1: prompt template + model, joined into a chain to summarise some text
 def main():
     print("Hello from langchain-course!")
     information = """Elon Reeve Musk (/ˈiːlɒn/ ⓘ EE-lon; born June 28, 1971) is an industrialist. He is the chief executive officer (CEO) and largest shareholder of Tesla and SpaceX and has been the wealthiest person in the world since 2025, briefly becoming the only trillionaire (in terms of US dollars) in June 2026; as of December 2026, Forbes estimates his net worth to be $858.9 billion.
@@ -17,6 +18,7 @@ Born into the wealthy Musk family in Pretoria, South Africa, Musk emigrated to C
 In 2002, Musk became an American citizen and founded SpaceX, a space technology company, also becoming its CEO and chief engineer. Musk joined Tesla as an angel investor in 2004 and became its CEO and product architect in 2008. In 2015, Musk co-founded OpenAI to advance artificial intelligence (AI) research, but later left; his growing discontent with the organization's direction and leadership in the 2020s AI boom led him to establish xAI, which became a subsidiary of SpaceX in 2026. In 2022, he acquired the social media company Twitter and made significant changes, including re-establishing it as X Corp. and rebranding its social networking service as X in 2023. His other businesses include Neuralink, a neurotechnology company that he co-founded in 2016, and the Boring Company, a tunneling company that he founded in 2017. In November 2025, Tesla approved a pay package worth $1 trillion for Musk, which he is to receive over 10 years if certain milestones are met, such as achieving a market capitalization of $8.5 trillion. Musk became the first US-dollar trillionaire upon the initial public offering of SpaceX in June 2026, though a SpaceX stock collapse brought him under the threshold by the next month.
 """
 
+    # The prompt text; {information} is filled in when the chain runs
     summary_template = """
 given the information {information} about the person, I want you to create:
 1. A short summary of the person in 2-3 sentences.
@@ -28,8 +30,10 @@ given the information {information} about the person, I want you to create:
         template=summary_template,
     )
 
+    # The model. Swap with the Ollama line to run a local model instead
     llm = ChatAnthropic(model="claude-opus-5-6")
     # llm = ChatOllama(model="gemma3:270m", temperature=0)
+    # | pipes the filled prompt into the model
     chain = summary_prompt | llm
     # runnable
     response = chain.invoke({"information": information})
